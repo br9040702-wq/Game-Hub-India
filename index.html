@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Game Hub India - Play Free Games</title>
+<meta name="description" content="Play free online mobile games at Game Hub India. Discover action, racing, arcade and adventure games.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{background:#111;border-bottom:1px solid #292929;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:900;color:#ffc83d}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{padding:55px 6%;background:radial-gradient(ellipse at 70% 30%,#45300e,#17130b 40%,#090909 75%);text-align:center}
+.hero h1{font-size:clamp(32px,7vw,55px);margin:10px 0;color:#ffc83d}
+.hero p{color:#ccc;line-height:1.7}
+.btn{display:inline-block;background:#ffc83d;color:#111;padding:13px 24px;border:0;border-radius:8px;font-weight:bold;text-decoration:none;cursor:pointer}
+.search{display:block;width:min(90%,500px);margin:25px auto;padding:14px;background:#171717;color:white;border:1px solid #444;border-radius:9px;font-size:15px}
+main{max-width:1150px;margin:auto;padding:25px 16px}
+h2{font-size:22px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:12px 0}
+.cat{background:#191919;border:1px solid #333;color:white;border-radius:25px;padding:10px 17px;white-space:nowrap;cursor:pointer}
+.cat.active,.cat:hover{background:#ffc83d;color:#111}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#151515;border:1px solid #292929;border-radius:13px;overflow:hidden}
+.art{height:115px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#28200e,#171717)}
+.info{padding:13px}
+.info h3{margin:0 0 7px;font-size:16px}
+.info p{margin:0 0 12px;color:#aaa;font-size:12px}
+.play{width:100%;padding:10px;border:0;border-radius:7px;background:#ffc83d;font-weight:bold;cursor:pointer}
+.ad{margin:25px 0;padding:25px;text-align:center;border:1px dashed #555;border-radius:10px;color:#999}
+#game{display:none;background:#171717;padding:20px;border-radius:12px;text-align:center;margin:20px 0}
+#game button{padding:15px 25px;background:#ffc83d;border:0;border-radius:9px;font-weight:bold}
+footer{text-align:center;padding:30px 15px;background:#111;color:#999;font-size:13px}
+footer a{color:#ffc83d;margin:8px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:155px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">GAME HUB <span>INDIA</span></div>
+<nav><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero" id="home">
+<p>WELCOME TO THE GAMING WORLD</p>
+<h1>PLAY. ENJOY. REPEAT.</h1>
+<p>Discover exciting games and play right from your mobile.</p>
+<a href="#games" class="btn">EXPLORE GAMES</a>
+</section>
+
+<input class="search" id="search" placeholder="🔍 Search your favourite game..." oninput="filterGames()">
+
+<main id="games">
+<h2>🎮 Game Categories</h2>
+<div class="categories">
+<button class="cat active" onclick="category('All',this)">All Games</button>
+<button class="cat" onclick="category('Action',this)">Action</button>
+<button class="cat" onclick="category('Racing',this)">Racing</button>
+<button class="cat" onclick="category('Arcade',this)">Arcade</button>
+<button class="cat" onclick="category('Adventure',this)">Adventure</button>
+</div>
+
+<h2>🔥 Popular Games</h2>
+<div class="grid" id="gameList">
+<div class="card" data-name="tap challenge" data-cat="Arcade">
+<div class="art">👆</div><div class="info">
+<h3>Tap Challenge</h3><p>Arcade • Play instantly</p>
+<button class="play" onclick="startGame()">PLAY NOW</button>
+</div></div>
+
+<div class="card" data-name="speed racer" data-cat="Racing">
+<div class="art">🏎️</div><div class="info">
+<h3>Speed Racer</h3><p>Racing • Coming soon</p>
+<button class="play" onclick="coming()">COMING SOON</button>
+</div></div>
+
+<div class="card" data-name="battle arena" data-cat="Action">
+<div class="art">⚔️</div><div class="info">
+<h3>Battle Arena</h3><p>Action • Coming soon</p>
+<button class="play" onclick="coming()">COMING SOON</button>
+</div></div>
+
+<div class="card" data-name="jungle adventure" data-cat="Adventure">
+<div class="art">🌴</div><div class="info">
+<h3>Jungle Adventure</h3><p>Adventure • Coming soon</p>
+<button class="play" onclick="coming()">COMING SOON</button>
+</div></div>
+</div>
+
+<div id="game">
+<h2>👆 Tap Challenge</h2>
+<p>Tap as many times as you can!</p>
+<h2>Score: <span id="score">0</span></h2>
+<button onclick="tap()">TAP!</button>
+<p><button onclick="closeGame()">EXIT GAME</button></p>
+</div>
+
+<div class="ad">ADVERTISEMENT SPACE<br><small>Ad code can be added here later.</small></div>
+
+<section id="about">
+<h2>About Game Hub India</h2>
+<p style="color:#aaa;line-height:1.7">Game Hub India is a gaming platform where players can discover exciting browser games and enjoy entertainment on mobile devices.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Game Hub India. All rights reserved.</p>
+<a href="#about">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</footer>
+
+<script>
+let score=0,selected='All';
+function startGame(){
+score=0;
+document.getElementById('score').textContent=score;
+document.getElementById('game').style.display='block';
+document.getElementById('game').scrollIntoView({behavior:'smooth'});
+}
+function tap(){
+score++;
+document.getElementById('score').textContent=score;
+}
+function closeGame(){
+document.getElementById('game').style.display='none';
+}
+function coming(){alert('This game will be added soon!');}
+function category(cat,btn){
+selected=cat;
+document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+filterGames();
+}
+function filterGames(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let matchName=card.dataset.name.includes(q);
+let matchCat=selected==='All'||card.dataset.cat===selected;
+card.style.display=matchName&&matchCat?'block':'none';
+});
+}
+</script>
+</body>
+</html>
